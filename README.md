@@ -4,6 +4,12 @@
 
 USMLE Study Hub is a study app for ECG interpretation, cardiovascular physiology, renal physiology and respiratory physiology. It includes 27 lessons, 183 starter flashcards and 89 practice questions.
 
+## Try it with a class
+
+[Take the ECG challenge](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site/start?via=github) · [Download the faculty brief](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site/university-pilot.pdf) · [Request a university pilot](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site/start?via=github#universities)
+
+The student tools are free. Teaching teams can request a supported pilot with a lesson plan, an introductory session and a feedback discussion. Pricing depends on the cohort and agreed support.
+
 ## Study workflow
 
 - Read a lesson, inspect a tracing and follow the references behind each explanation.
@@ -33,6 +39,8 @@ npm run build
 npm test
 node scripts/validate-artifact.mjs
 ```
+
+The public challenge runs at `/start`. The preview writes trial inquiries to the local database. The production form stores consented requests in the separate `university_pilots` table. Only the site owner needs database access to review them. Do not commit or share database files.
 
 The build bundles the browser assets into a worker in `dist/server/index.js`. Tests cover lesson references, calculations, quiz grading, tutor conversations, review scheduling and shared lesson permissions.
 

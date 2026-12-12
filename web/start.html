@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try an ECG challenge · USMLE Study Hub</title>
+<meta name="description" content="Read a rhythm strip, check your reasoning and keep studying with free flashcards and guided questions. University pilots are available by agreement.">
+<meta property="og:title" content="Can you read this ECG?">
+<meta property="og:description" content="Try a free rhythm strip challenge from USMLE Study Hub. Get instant feedback and a lesson you can share with your class.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="USMLE Study Hub">
+<meta property="og:url" content="__BASE__/start">
+<meta property="og:image" content="__BASE__/assets/ecg-challenge.png">
+<meta property="og:image:alt" content="A schematic ECG with four large squares between marked R peaks at 25 mm/s.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__BASE__/start">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/start.css">
+<script src="/start.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#challenge">Skip to the challenge</a>
+<header class="launch-header"><div class="launch-bar">
+ <a class="brand" href="/#desk"><img src="/assets/mark.svg" alt="">USMLE Study Hub</a>
+ <a href="#universities" class="text-btn">For universities</a>
+ <a href="/#desk" class="btn">Open study desk <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="launch">
+ <section class="opening" id="challenge">
+   <div class="intro">
+     <span class="cap">Free ECG challenge</span>
+     <h1>Can you read <em>this ECG?</em></h1>
+     <p>Start with one rhythm strip. Check your reasoning, review the lesson, then test yourself with flashcards.</p>
+     <a href="/#lesson/rhythm/1" class="btn blush">Study rate and rhythm <span aria-hidden="true">→</span></a>
+   </div>
+   <article class="challenge" aria-labelledby="sample">
+     <div class="cap">Regular rhythm <span>25 mm/s</span></div>
+     <h2 id="sample">What’s the ventricular rate?</h2>
+     <!--STRIP-->
+     <div class="answers" role="group" aria-label="Choose the rate in beats per minute"><!--OPTIONS--></div>
+     <p id="reason" role="status">Choose a rate to check your answer.</p>
+     <noscript><a href="/#lesson/rhythm/1">See the measurement method</a></noscript>
+   </article>
+ </section>
+ <div class="share-line"><span>Studying with friends?</span><button class="text-btn" id="share">Copy challenge link</button><output id="shared" aria-live="polite"></output></div>
+ <section class="next" aria-labelledby="study">
+   <div class="section-head"><h2 id="study">Keep studying for free</h2><a class="text-btn" href="/#desk">All study tools ↗</a></div>
+   <div class="study-paths">
+    <a class="path-card" href="/#notes"><span class="cap">__LESSONS__ lessons</span><h3>Read the notes <svg class="path-arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4H6 M16 4V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></h3><p>Explore cardiovascular, renal and respiratory topics with linked references.</p></a>
+    <a class="path-card" href="/#cards"><span class="cap">__CARDS__ flashcards</span><h3>Practice recall <svg class="path-arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4H6 M16 4V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></h3><p>Rate each card and revisit the ones that need more work.</p></a>
+    <a class="path-card" href="/#tasks"><span class="cap">__QUESTIONS__ questions</span><h3>Test your reasoning <svg class="path-arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4H6 M16 4V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></h3><p>Compare answer choices and review missed questions in your mistake notebook.</p></a>
+   </div>
+ </section>
+ <section class="campus" id="universities" aria-labelledby="pilot">
+   <div class="offer">
+     <span class="cap">For universities</span>
+     <h2 id="pilot">Bring ECG practice to your class.</h2>
+     <p>Start with one teaching group. We’ll work with your faculty to choose lessons, build a study plan and run an introductory session.</p>
+     <h3>A sample pilot</h3>
+     <ol>
+       <li><a href="/#lesson/waveform">Read the waveform</a> together in class.</li>
+       <li>Assign the <a href="/#strip-lab">rhythm strip lab</a> for independent practice.</li>
+       <li>Discuss a <a href="/#tutor/calcium-qt">calcium and QT question</a> at the next session.</li>
+     </ol>
+     <p><strong>Pricing by agreement.</strong> Your proposal will cover cohort size, pilot length and teaching support. The public study tools stay free.</p>
+     <a class="text-btn" href="/university-pilot.pdf">Download the faculty brief (PDF) ↓</a>
+   </div>
+   <form id="inquiry" action="/api/pilots" method="post">
+     <h3>Request a pilot proposal</h3>
+     <p>Tell us about your class. This is an inquiry with no purchase commitment.</p>
+     <label>University or teaching institution<input required name="institution" minlength="2" maxlength="140" autocomplete="organization" placeholder="Name of your institution"></label>
+     <label>Work or university email<input required type="email" name="email" maxlength="254" autocomplete="email" placeholder="you@university.edu"></label>
+     <label>Estimated number of students<select required name="cohort">
+       <option value="">Select cohort size</option><option value="1-30">1–30</option><option value="31-100">31–100</option><option value="101-300">101–300</option><option value="301+">301+</option><option value="unsure">Still planning</option>
+     </select></label>
+     <label class="anti" hidden>Leave this blank<input name="website" tabindex="-1" autocomplete="off"></label>
+     <label class="consent"><input name="consent" type="checkbox" required><span>I agree that USMLE Study Hub can contact me by email about this pilot.</span></label>
+     <button type="submit" class="btn full">Request proposal <span aria-hidden="true">→</span></button>
+     <p id="result" role="status"></p>
+     <details><summary>How we use your details</summary><p>Mahad Masood, the project owner, stores your institution, email, cohort size, request date and referring campaign to follow up on this inquiry. They stay out of public lessons. Please leave out student and patient information. You can withdraw here on this device or request removal in a reply.</p></details>
+   </form>
+ <div id="receipt" role="status" hidden><div><h3>Request received</h3><p>Your inquiry is saved for email follow-up. No payment has been made.</p></div><button class="text-btn" id="withdraw">Withdraw my request</button></div>
+ </section>
+ <footer class="footer"><span>USMLE Study Hub · Independent study resource</span><span>For education only. No affiliation with or endorsement by USMLE, NBME or FSMB.</span></footer>
+</main>
+</body></html>
