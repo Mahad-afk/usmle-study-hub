@@ -57,3 +57,10 @@
  .quiz-help .prompt:first-child:nth-last-child(3){grid-column:1/-1}
  .chat-form input{padding-inline:.65rem}
 }
+
+@media(min-width:731px) and (max-width:960px){
+ .header-inner{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:12px}
+ .search-trigger{grid-column:2;grid-row:1}
+ nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;margin:8px 0}
+}
+@media(max-width:360px){.brand{font-size:1.3rem;gap:7px}}

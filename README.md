@@ -1,8 +1,8 @@
-# Pulse Atlas
+# USMLE Study Hub
 
 [Open the live study desk](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site) · [Try the calcium and QT tutor](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site/#tutor/calcium-qt)
 
-Pulse Atlas is a USMLE study app for ECG interpretation, cardiovascular physiology, renal physiology and respiratory physiology. It includes 27 lessons, 183 starter flashcards and 89 practice questions.
+USMLE Study Hub is a study app for ECG interpretation, cardiovascular physiology, renal physiology and respiratory physiology. It includes 27 lessons, 183 starter flashcards and 89 practice questions.
 
 ## Study workflow
 
@@ -19,8 +19,8 @@ The tutor uses lesson retrieval, guided follow-ups and calculation routines. Som
 Use Node.js 24. The project uses built-in Node modules, including SQLite, and has no npm dependencies.
 
 ```sh
-git clone https://github.com/Mahad-afk/pulse-atlas.git
-cd pulse-atlas
+git clone https://github.com/Mahad-afk/usmle-study-hub.git
+cd usmle-study-hub
 npm run dev
 ```
 
@@ -47,4 +47,4 @@ The build bundles the browser assets into a worker in `dist/server/index.js`. Te
 
 A production deployment needs a D1-compatible database bound as `DB` and a trusted authentication layer that sets the authenticated user header and strips client-supplied identity headers. The hosting project ID and live database are excluded from this repository.
 
-Pulse Atlas is an independent educational project. Clinical material should be checked against the linked references before use. It does not provide medical advice.
+USMLE Study Hub is an independent educational project. Clinical material should be checked against the linked references before use. It does not provide medical advice.

@@ -18,4 +18,4 @@ createServer(async(req,res)=>{
   const rr=await worker.fetch(new Request(new URL(req.url,origin),{method:req.method,headers,body}),{DB});
   res.writeHead(rr.status,Object.fromEntries(rr.headers));res.end(Buffer.from(await rr.arrayBuffer()));
  }catch{res.writeHead(500);res.end('Preview error')}
-}).listen(port,'0.0.0.0',()=>console.log('Pulse Atlas preview ready on '+port));
+}).listen(port,'0.0.0.0',()=>console.log('USMLE Study Hub preview ready on '+port));

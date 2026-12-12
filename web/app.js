@@ -27,7 +27,7 @@ function toast(msg){$('#notice').textContent=msg;clearTimeout(noticeTimer);notic
 const href=(dest,...parts)=>'#'+[dest,...parts.map(encodeURIComponent)].join('/');
 const btn=(dest,label,ic,cls='')=>'<a class="btn '+cls+'" href="'+esc(dest)+'">'+(ic?icon(ic):'')+esc(label)+'</a>';
 const action=(id,label,ic,cls='btn')=>'<button type="button" class="'+cls+'" data-action="'+id+'">'+(ic?icon(ic):'')+esc(label)+'</button>';
-const footer=()=>'<footer class="footer"><span>Pulse Atlas · USMLE study workspace</span><span>Study notes · Educational use</span></footer>';
+const footer=()=>'<footer class="footer"><span>USMLE Study Hub</span><span>Study notes · Educational use</span></footer>';
 function lessonCard(l){let num=countCards(l);return '<a class="lesson-card" href="'+href('lesson',l.id)+'">'+(topicCover(l.kind)||art(l.kind))+'<div class="lesson-card-body"><div class="card-category">'+esc(subject(l))+'</div><h3>'+esc(l.title)+'</h3><div class="meta">'+icon('file')+'<span>'+units(l.sections.length,'section')+'</span><span class="sep">·</span>'+icon('cards')+'<span>'+units(num,'card')+'</span>'+(state.done[l.id]?icon('check'):'')+'</div></div></a>'}
 const heading=(title,right='')=>'<div class="page-head"><h1>'+esc(title)+'</h1>'+right+'</div>';
 function dashboard(){
@@ -349,7 +349,7 @@ function render(){let parts;try{parts=location.hash.substring(1).split('/').map(
    ({tasks:renderTasks,quiz:renderQuiz,mistakes:renderMistakes,'strip-lab':renderStrip})[page](ctx);
  }
  if(page==='tutor')tutor(find(id)?.id||'',sec==='task'?parts[3]:'');else tutorEntry='';if(page==='write')write(find(id));
- document.title=(main.querySelector('h1')?.textContent||'Study desk')+' · Pulse Atlas';if(sec===undefined)window.scrollTo(0,0);
+ document.title=(main.querySelector('h1')?.textContent||'Study desk')+' · USMLE Study Hub';if(sec===undefined)window.scrollTo(0,0);
 }
 async function loadLibrary(){
  try{const r=await fetch('/api/lessons');if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.lessons))throw Error();sharedLessons=data.lessons;canPublish=data.canPublish;syncStatus='ready'}
