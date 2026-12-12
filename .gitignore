@@ -1,0 +1,8 @@
+dist/
+.pulse-preview/
+
+node_modules/
+.env
+.env.*
+*.sqlite*
+.DS_Store

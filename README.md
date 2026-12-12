@@ -1,2 +1,50 @@
-# pulse-atlas
-USMLE study app with interactive ECG lessons, spaced-repetition flashcards, practice quizzes and a lesson-based tutor.
+# Pulse Atlas
+
+[Open the live study desk](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site) · [Try the calcium and QT tutor](https://pulse-atlas-ecg-study.mahad-musood-7140.chatgpt.site/#tutor/calcium-qt)
+
+Pulse Atlas is a USMLE study app for ECG interpretation, cardiovascular physiology, renal physiology and respiratory physiology. It includes 27 lessons, 183 starter flashcards and 89 practice questions.
+
+## Study workflow
+
+- Read a lesson, inspect a tracing and follow the references behind each explanation.
+- Practice with multiple-choice questions, worked examples and a mistake notebook.
+- Review flashcards on a spaced schedule and generate more practice from the lesson text.
+- Ask the tutor for a hint or an explanation of a specific choice. Try “why not B?” and then answer the original question.
+- Write your own lessons and flashcards. Progress and drafts stay in the browser. Shared lessons use a separate database.
+
+The tutor uses lesson retrieval, guided follow-ups and calculation routines. Some features can use an available on-device language model. No external AI key is needed.
+
+## Run locally
+
+Use Node.js 24. The project uses built-in Node modules, including SQLite, and has no npm dependencies.
+
+```sh
+git clone https://github.com/Mahad-afk/pulse-atlas.git
+cd pulse-atlas
+npm run dev
+```
+
+Open [localhost on port 4173](http://localhost:4173). The preview server builds the app, stores its database under `.pulse-preview/` and uses a single development identity. Use it on a trusted machine only. Restart the server to rebuild after edits.
+
+## Build and test
+
+```sh
+npm run build
+npm test
+node scripts/validate-artifact.mjs
+```
+
+The build bundles the browser assets into a worker in `dist/server/index.js`. Tests cover lesson references, calculations, quiz grading, tutor conversations, review scheduling and shared lesson permissions.
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| `web/` | Browser UI, course content, tutor, flashcards and practice logic |
+| `worker/` | Asset serving and shared lesson API |
+| `drizzle/` | SQLite schema for shared lessons |
+| `scripts/` | Local server, build tools, tests and artifact validation |
+
+A production deployment needs a D1-compatible database bound as `DB` and a trusted authentication layer that sets the authenticated user header and strips client-supplied identity headers. The hosting project ID and live database are excluded from this repository.
+
+Pulse Atlas is an independent educational project. Clinical material should be checked against the linked references before use. It does not provide medical advice.
